@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter Exam Prep</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="btn sm" id="menuBtn" aria-label="Menu">&#9776;</button><strong style="flex:1">Flutter Exam Prep</strong><button class="btn sm" id="palBtn2" type="button" aria-label="Search">&#128269; Search</button></div>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><div class="logo">F</div><div>Flutter Exam Prep<div class="muted small" style="font-weight:400">216H05C501</div></div></div>
+    <button class="btn palbtn" id="palBtn" type="button">Search all <kbd>Ctrl+K</kbd></button>
+    <nav class="nav" id="nav">
+      <a href="#/" data-r="home">Dashboard</a>
+      <div class="grp">Theory (30 marks)</div>
+      <a href="#/theory" data-r="theory">Q&amp;A bank</a>
+      <a href="#/review" data-r="review">Review queue <span class="chip" id="dueChip" style="margin-left:auto">0</span></a>
+      <a href="#/diagrams" data-r="diagrams">Diagrams</a>
+      <a href="#/mock" data-r="mock">Mock Q1 exam</a>
+      <div class="grp">Code (20 marks)</div>
+      <a href="#/lab" data-r="lab">Code Lab</a>
+      <div class="grp">Revision</div>
+      <a href="#/cheats" data-r="cheats">Cheat sheets</a>
+    </nav>
+    <div class="foot">
+      <button class="btn sm" id="themeBtn">Toggle dark mode</button>
+      <p>Progress is saved in this browser only.</p>
+    </div>
+  </aside>
+  <main class="main"><div class="wrap" id="view"></div></main>
+</div>
+<script src="data/theory.js"></script>
+<script src="data/patterns.js"></script>
+<script src="data/labs.js"></script>
+<script src="data/cheats.js"></script>
+<script src="js/core.js"></script>
+<script src="js/diagrams.js"></script>
+<script src="js/views.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
