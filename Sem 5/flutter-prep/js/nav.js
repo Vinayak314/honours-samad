@@ -1,7 +1,7 @@
 /* Navigation helpers: global search palette (Ctrl+K), recent pages / resume, keyboard shortcuts, back-to-top */
 (function () {
   const { $, $$, esc, S, save } = window.FP;
-  const PAGES = [['#/', 'Dashboard'], ['#/theory', 'Theory Q&A bank'], ['#/review', 'Review queue'], ['#/diagrams', 'Diagrams'], ['#/mock', 'Mock Q1 exam'], ['#/lab', 'Code Lab'], ['#/cheats', 'Cheat sheets']];
+  const PAGES = [['#/', 'Dashboard'], ['#/theory', 'Theory Q&A bank'], ['#/review', 'Review queue'], ['#/diagrams', 'Diagrams'], ['#/mock', 'Mock Q1 exam'], ['#/lab', 'Code Lab'], ['#/programs', 'Dart programs'], ['#/cheats', 'Cheat sheets']];
 
   /* ---------- titles, recent, resume ---------- */
   function titleFor(h) {
@@ -18,6 +18,7 @@
       if (p[1] === 'a' && byId(LABS, p[2])) return 'App: ' + byId(LABS, p[2]).title;
       return 'Code Lab';
     }
+    if (p[0] === 'programs') { const g = byId(window.PROGRAMS || [], p[1]); return g ? 'Dart program: ' + g.title : 'Dart programs'; }
     if (p[0] === 'cheats') { const c = byId(CHEATS, p[1]) || CHEATS[0]; return 'Cheat sheet: ' + c.title; }
     const pg = PAGES.find(x => x[0] === '#/' + p[0]);
     return pg ? pg[1] : 'Dashboard';
@@ -39,6 +40,7 @@
     THEORY.forEach(q => a.push({ h: '#/theory?open=' + q.id, t: q.q, k: 'Theory · M' + q.mod, s: (q.q + ' ' + q.pts.join(' ')).toLowerCase(), tl: q.q.toLowerCase() }));
     LABS.forEach(l => a.push({ h: '#/lab/a/' + l.id, t: l.title, k: 'Exam app', s: (l.title + ' ' + l.source).toLowerCase(), tl: l.title.toLowerCase() }));
     PATTERNS.forEach(p => a.push({ h: '#/lab/p/' + p.id, t: p.title, k: 'Pattern', s: (p.title + ' ' + p.exam).toLowerCase(), tl: p.title.toLowerCase() }));
+    (window.PROGRAMS || []).forEach(g => a.push({ h: '#/programs/' + g.id, t: g.title, k: 'Dart program', s: (g.title + ' ' + g.topics).toLowerCase(), tl: g.title.toLowerCase() }));
     CHEATS.forEach(c => a.push({ h: '#/cheats/' + c.id, t: c.title, k: 'Cheat sheet', s: c.title.toLowerCase(), tl: c.title.toLowerCase() }));
     window.Diagrams.list().forEach(d => a.push({ h: '#/diagrams?d=' + d.key, t: d.title, k: 'Diagram', s: d.title.toLowerCase(), tl: d.title.toLowerCase() }));
     return a;

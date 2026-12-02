@@ -177,6 +177,23 @@ function parseLabs() {
   }).sort((a, b) => a.order - b.order);
 }
 
+// ---------- programs (plain Dart console programs) ----------
+function parsePrograms() {
+  const dir = path.join(C, 'programs');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort((a, b) => parseInt(a, 10) - parseInt(b, 10)).map(f => {
+    const id = f.replace(/\.md$/, '').replace(/^\d+-/, '');
+    const s = sections(readMd(path.join(dir, f)));
+    const meta = headMeta(s._head);
+    const code = firstCode(s.code || '');
+    dump(`programs/${meta.file || id + '.dart'}`, code + '\n');
+    return {
+      id, title: meta.title, file: meta.file || id + '.dart', topics: meta.topics || '',
+      questionHtml: md(s.question || ''), code, output: firstCode(s.output || ''), explainHtml: md(s.explain || '')
+    };
+  });
+}
+
 // ---------- cheats ----------
 function parseCheats() {
   const dir = path.join(C, 'cheats');
@@ -192,8 +209,10 @@ const theory = parseTheory();
 const patterns = parsePatterns();
 const labs = parseLabs();
 const cheats = parseCheats();
+const programs = parsePrograms();
+write(path.join(ROOT, 'data', 'programs.js'), 'window.PROGRAMS=' + JSON.stringify(programs) + ';');
 write(path.join(ROOT, 'data', 'theory.js'), 'window.THEORY=' + JSON.stringify(theory) + ';');
 write(path.join(ROOT, 'data', 'patterns.js'), 'window.PATTERNS=' + JSON.stringify(patterns) + ';');
 write(path.join(ROOT, 'data', 'labs.js'), 'window.LABS=' + JSON.stringify(labs) + ';');
 write(path.join(ROOT, 'data', 'cheats.js'), 'window.CHEATS=' + JSON.stringify(cheats) + ';');
-console.log(`built: ${theory.length} theory Qs, ${patterns.length} patterns, ${labs.length} labs, ${cheats.length} cheat sheets`);
+console.log(`built: ${theory.length} theory Qs, ${patterns.length} patterns, ${labs.length} labs, ${cheats.length} cheat sheets, ${programs.length} Dart programs`);
