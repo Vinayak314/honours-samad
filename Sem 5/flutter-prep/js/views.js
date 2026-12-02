@@ -413,7 +413,7 @@
     const P = byId(list, a[0]) || list[0], i = list.indexOf(P), prev = list[i - 1], next = list[i + 1];
     el.innerHTML = `<h1>Dart programs</h1>
       <p class="muted">Plain Dart console programs (no Flutter). Read the question, write it yourself, then compare with the answer and its output.</p>
-      <div class="tabs">${list.map((p, j) => `<button data-id="${p.id}" class="${p === P ? 'on' : ''}">${j + 1}. ${esc(p.title)}</button>`).join('')}</div>
+      <div class="tabs progtabs">${list.map((p, j) => `<button data-id="${p.id}" class="${p === P ? 'on' : ''}">${j + 1}. ${esc(p.title)}</button>`).join('')}</div>
       <div class="row spread"><h2 style="margin:.4em 0">${i + 1}. ${esc(P.title)}</h2><span class="chip">${esc(P.file)}</span></div>
       ${P.topics ? `<div class="row small" style="margin-bottom:6px">${P.topics.split(',').map(t => `<span class="chip seen">${esc(t.trim())}</span>`).join('')}</div>` : ''}
       <div class="card answer"><h3 style="margin-top:0">Question</h3>${P.questionHtml}</div>
@@ -425,6 +425,12 @@
       ${dartpadPanel('prog-' + P.id)}
       <div class="row spread" style="margin-top:14px">${prev ? `<a class="btn" href="#/programs/${prev.id}">&larr; ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn" href="#/programs/${next.id}">${esc(next.title)} &rarr;</a>` : ''}</div>`;
     $$('.tabs button', el).forEach(b => b.onclick = () => { location.hash = '#/programs/' + b.dataset.id; });
+    // on phones the tabs scroll sideways: bring the current one into view
+    const on = $('.progtabs .on', el), bar = $('.progtabs', el);
+    if (on && bar.scrollWidth > bar.clientWidth) {
+      const br = bar.getBoundingClientRect(), r = on.getBoundingClientRect();
+      bar.scrollLeft += r.left - br.left - (br.width - r.width) / 2;
+    }
     mountDartpad(el);
   };
 

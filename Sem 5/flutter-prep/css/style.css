@@ -210,6 +210,9 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--line); border-bottom-wid
   .qrow .t + .chip { margin-left: 22px; }
   .qrow .qchev { margin-left: auto; }
   .planrow .d { width: 74px; }
+  .progtabs { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .progtabs::-webkit-scrollbar { display: none; }
+  .progtabs button { flex: none; }
   th, td { padding: 6px 8px; }
   #toTop { right: 12px; bottom: 12px; }
 }
