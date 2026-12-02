@@ -90,20 +90,30 @@
   /* ================= THEORY LIST ================= */
   Views.theory = (el, a, q) => {
     const m = +(q.m || 0), seenOnly = q.seen === '1';
-    const list = THEORY.filter(x => (!m || x.mod === m) && (!seenOnly || x.seen));
+    // previously asked (seen in papers) first, generated practice questions after; module order kept in "All"
+    const list = THEORY.map((x, i) => ({ x, i })).filter(({ x }) => (!m || x.mod === m) && (!seenOnly || x.seen))
+      .sort((a, b) => (m || seenOnly ? 0 : a.x.mod - b.x.mod) || (!a.x.seen - !b.x.seen) || a.i - b.i).map(o => o.x);
+    let lastGrp = '';
+    const grpHead = x => {
+      const g = (m ? '' : 'M' + x.mod + ' ' + MODS[x.mod] + ' · ') + (x.seen ? 'Asked in papers' : 'Generated practice');
+      if (seenOnly || g === lastGrp) return '';
+      lastGrp = g; return `<div class="qgrp">${esc(g)}</div>`;
+    };
     el.innerHTML = `<h1>Theory Q&amp;A bank</h1>
       <p class="muted">Each answer is written the way you should write a 10-mark answer. Read the answer; the marking points are at the end if you want to check yourself. ${THEORY.length} questions.</p>
       <div class="stickybar" id="qbar"><div class="row" style="flex-wrap:nowrap"><input type="text" id="srch" placeholder="Filter this list…  ( / )" autocomplete="off"><button class="btn sm" id="expAll" type="button">Expand all</button><button class="btn sm" id="colAll" type="button">Collapse all</button></div>
       <div class="tabs" style="margin:8px 0 0"><button data-m="0" class="${!m && !seenOnly ? 'on' : ''}">All</button>${[1, 2, 3, 4, 5, 6].map(i => `<button data-m="${i}" class="${m === i ? 'on' : ''}">M${i} ${MODS[i]}</button>`).join('')}
         <button data-seen="1" class="${seenOnly ? 'on' : ''}">Asked in papers</button></div></div>
-      <div id="qlist">${list.map(x => { const b = boxOf(x.id); return `<section class="qitem" data-s="${esc((x.q + ' ' + x.pts.join(' ')).toLowerCase())}">
-        <button class="qrow qtoggle" type="button" aria-expanded="false" aria-controls="answer-${x.id}" data-q="${x.id}"><span class="dot ${b >= 0 ? 'b' + Math.max(1, b) : ''}" title="${b >= 0 ? BOXN[b] : 'Not attempted'}"></span><span class="t">${esc(x.q)}</span>${x.seen ? `<span class="chip seen">${esc(x.seen)}</span>` : ''}<span class="chip">M${x.mod}</span><span class="qchev" aria-hidden="true">&#9662;</span></button>
+      <div id="qlist">${list.map((x, n) => { const b = boxOf(x.id); return `${grpHead(x)}<section class="qitem" data-s="${esc((x.q + ' ' + x.pts.join(' ')).toLowerCase())}">
+        <button class="qrow qtoggle" type="button" aria-expanded="false" aria-controls="answer-${x.id}" data-q="${x.id}"><span class="dot ${b >= 0 ? 'b' + Math.max(1, b) : ''}" title="${b >= 0 ? BOXN[b] : 'Not attempted'}"></span><span class="t"><span class="qn">${n + 1}.</span>${esc(x.q)}</span>${x.seen ? `<span class="chip seen">${esc(x.seen)}</span>` : ''}<span class="chip">M${x.mod}</span><span class="qchev" aria-hidden="true">&#9662;</span></button>
         <div class="qanswer" id="answer-${x.id}" hidden><div class="card answer">${x.diagram ? `<div class="diagram" data-key="${x.diagram}"></div>` : ''}${x.html}</div>
           <details class="card"><summary><strong>Marking points (${x.pts.length})</strong> <span class="muted small">– open to check what you remember</span></summary><div class="pts" style="margin-top:10px">${x.pts.map(p => `<div class="pt">${md1(p)}</div>`).join('')}</div></details>
           <div class="row qfoot"><button class="btn sm qcollapse" type="button">&#9650; Collapse</button><a class="btn sm" href="#/theory/${x.id}">Open as full page</a></div></div>
         </section>`; }).join('') || '<p class="muted">Nothing here.</p>'}</div>`;
     $$('.tabs button', el).forEach(b => b.onclick = () => { location.hash = b.dataset.seen ? '#/theory?seen=1' : '#/theory' + (b.dataset.m !== '0' ? '?m=' + b.dataset.m : ''); });
-    $('#srch', el).oninput = e => { const t = e.target.value.toLowerCase().trim(); $$('#qlist .qitem', el).forEach(r => r.style.display = !t || r.dataset.s.includes(t) ? '' : 'none'); };
+    $('#srch', el).oninput = e => { const t = e.target.value.toLowerCase().trim(); $$('#qlist .qitem', el).forEach(r => r.style.display = !t || r.dataset.s.includes(t) ? '' : 'none');
+      // hide a group label when every question under it is filtered out
+      $$('#qlist .qgrp', el).forEach(h => { let s = h.nextElementSibling, any = false; while (s && !s.classList.contains('qgrp')) { if (s.style.display !== 'none') any = true; s = s.nextElementSibling; } h.style.display = any ? '' : 'none'; }); };
     // any number of answers can be open at once
     const setOpen = (b, open) => {
       const panel = $('#' + b.getAttribute('aria-controls'), el);

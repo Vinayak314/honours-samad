@@ -76,6 +76,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.5em 0; }
 .qrow:hover { border-color: var(--brand); }
 .qrow .t { flex: 1; font-weight: 500; }
 .qitem { margin: 8px 0; }
+.qn { color: var(--muted); font-weight: 700; margin-right: .45em; font-variant-numeric: tabular-nums; }
+.qgrp { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 20px 2px 4px; }
+#qlist > .qgrp:first-child { margin-top: 8px; }
 .qitem .qrow { width: 100%; text-align: left; font: inherit; cursor: pointer; margin: 0; }
 .qtoggle[aria-expanded="true"] { border-color: var(--brand); border-radius: 10px 10px 0 0; }
 .qchev { color: var(--muted); font-size: 1.1rem; transition: transform .18s; }
