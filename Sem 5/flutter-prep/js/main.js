@@ -36,6 +36,8 @@
   root.dataset.theme = saved;
   $('#themeBtn').onclick = () => { S.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = S.theme; save(); };
   $('#menuBtn').onclick = () => $('#side').classList.toggle('open');
+  $('#scrim').onclick = () => $('#side').classList.remove('open');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#side').classList.remove('open'); });
 
   window.addEventListener('hashchange', route);
   route();

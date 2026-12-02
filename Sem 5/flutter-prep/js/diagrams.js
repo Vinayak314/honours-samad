@@ -376,6 +376,17 @@
   D['navstack'] = { title: 'Navigator stack (interactive)', cap: 'Stack = last in, first out.', custom: navDemo };
 
   /* ---------- mounting ---------- */
+  // Trim empty horizontal space around the drawing so narrow diagrams stay large on phones.
+  function cropSVG(svg) {
+    if (!svg) return;
+    const vb = svg.viewBox.baseVal; let b;
+    try { b = svg.getBBox(); } catch (e) { return; }
+    if (!b || !b.width) return; // hidden when mounted: keep full canvas
+    const pad = 10, x = Math.max(vb.x, b.x - pad), w = Math.min(vb.x + vb.width, b.x + b.width + pad) - x;
+    if (w < vb.width - 20) svg.setAttribute('viewBox', `${x} ${vb.y} ${w} ${vb.height}`);
+    svg.style.setProperty('--dw', Math.round(w < vb.width - 20 ? w : vb.width));
+  }
+
   function mount(root) {
     root.querySelectorAll('.diagram[data-key]').forEach(el => {
       if (el.dataset.ready) return; el.dataset.ready = 1;
@@ -384,7 +395,9 @@
       el.innerHTML = `<strong>${esc(d.title)}</strong>`;
       const holder = document.createElement('div'); el.appendChild(holder);
       if (d.custom) { d.custom(holder); } else {
+        holder.className = 'dscroll';
         holder.innerHTML = renderSVG(d.spec);
+        cropSVG(holder.querySelector('svg'));
         const note = document.createElement('div'); note.className = 'dnote muted'; note.textContent = 'Click a box to see what it does.'; el.appendChild(note);
         holder.querySelectorAll('.dn').forEach(g => g.addEventListener('click', () => {
           const it = d.spec.items[+g.dataset.i]; holder.querySelectorAll('.dn').forEach(x => x.classList.remove('on')); g.classList.add('on');

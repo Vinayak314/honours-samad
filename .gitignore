@@ -1,0 +1,39 @@
+# Claude Code local settings (any folder)
+.claude/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.iml
+*.swp
+*~
+
+# Office lock / temp files (created while a .docx/.pptx is open)
+~$*
+*.tmp
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Dart / Flutter build output
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# Local build output for the GitHub Pages workflow
+_site/
+
+# Logs and secrets
+*.log
+.env
+.env.*
