@@ -119,7 +119,10 @@
     return blocks.join('\n\n') + '\n';
   }
   const cab = document.getElementById('copyAllBtn');
-  if (cab) cab.onclick = () => window.FP.copy(allCode(), cab);
+  if (cab) cab.onclick = () => {
+    window.FP.copy(allCode());
+    const o = cab.textContent; cab.textContent = 'Done ✓'; setTimeout(() => cab.textContent = o, 1200);
+  };
   window.FP.allCode = allCode;
 
   window.FP.nav = { touch, record, titleFor, open };
