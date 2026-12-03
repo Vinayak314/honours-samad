@@ -31,6 +31,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.5em 0; }
 .nav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; color: var(--ink); text-decoration: none; font-weight: 500; margin: 2px 0; }
 .nav a:hover { background: var(--brand-soft); }
 .nav a.on { background: var(--brand); color: var(--brand-ink); }
+.nav .navbtn { display: flex; align-items: center; width: 100%; padding: 9px 12px; border-radius: 9px; margin: 2px 0; border: 1px dashed var(--line); background: none; color: var(--ink); font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+.nav .navbtn:hover { background: var(--brand-soft); border-color: var(--brand); }
 .nav .grp { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 12px 4px; }
 .side .foot { margin-top: 22px; font-size: .8rem; color: var(--muted); }
 .main { flex: 1; min-width: 0; padding: 28px clamp(16px, 4vw, 44px) 80px; }

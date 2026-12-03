@@ -108,5 +108,19 @@
   window.addEventListener('scroll', () => top.classList.toggle('show', window.scrollY > 600), { passive: true });
   ['palBtn', 'palBtn2'].forEach(id => { const b = document.getElementById(id); if (b) b.onclick = open; });
 
+  /* ---------- copy all code: exam apps, patterns, Dart programs ---------- */
+  // Each block is an ALL-CAPS heading line followed directly by its code; blocks are separated by one empty line.
+  function allCode() {
+    const blocks = [];
+    const add = (title, code) => { if (code && code.trim()) blocks.push(title.toUpperCase() + '\n' + code.replace(/\s+$/, '')); };
+    LABS.forEach(l => add(l.title, l.solution));
+    PATTERNS.forEach(p => add(p.title, p.code));
+    (window.PROGRAMS || []).forEach(g => add(g.title, g.code));
+    return blocks.join('\n\n') + '\n';
+  }
+  const cab = document.getElementById('copyAllBtn');
+  if (cab) cab.onclick = () => window.FP.copy(allCode(), cab);
+  window.FP.allCode = allCode;
+
   window.FP.nav = { touch, record, titleFor, open };
 })();
